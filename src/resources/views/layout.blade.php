@@ -10,11 +10,16 @@
             </ul>
             <h3>Usuarios:</h3>
             <ul>
-                @foreach($usuarios as $usuario)
-                    <li>
-                        <a href="{{ route('usuarios.datos', $usuario->id) }}">{{ $usuario->nombre }}</a>
-                    </li>
-                @endforeach
+                @php
+                    $usuario = \App\Models\Usuario::with('datosUsuario')->first();
+                @endphp
+
+                @if($usuario)
+                    <a href="{{ route('usuarios.datos', $usuario->id) }}" class="btn-usuario">
+                        {{ $usuario->nombre }}
+                    </a>
+                @endif
+
             </ul>
         </nav>
         <hr>
